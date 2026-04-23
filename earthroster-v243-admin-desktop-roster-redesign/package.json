@@ -1,0 +1,8 @@
+{
+  "name": "earthroster-sync-app",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@netlify/blobs": "^9.2.0"
+  }
+}

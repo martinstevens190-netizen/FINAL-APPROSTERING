@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>EarthRoster</title>
+  <meta name="theme-color" content="#7d8f61" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <link rel="manifest" href="manifest.webmanifest?v=20260421f" />
+  <link rel="stylesheet" href="styles.css?v=20260421f" />
+</head>
+<body>
+  <div id="app"></div>
+  <input id="client-import-input" type="file" accept=".xlsx,.xls,.xlsm,.xlsb,.csv,.tsv,.ods,.txt,.text" hidden />
+  <input id="team-import-input" type="file" accept=".xlsx,.xls,.xlsm,.xlsb,.csv,.tsv,.ods,.txt,.text,.doc" hidden />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script>
+    (function () {
+      try {
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.getRegistrations().then(function (registrations) {
+            registrations.forEach(function (registration) { registration.unregister(); });
+          }).catch(function () {});
+        }
+        if ('caches' in window) {
+          caches.keys().then(function (keys) {
+            keys.forEach(function (key) { caches.delete(key); });
+          }).catch(function () {});
+        }
+      } catch (error) {}
+    })();
+  </script>
+  <script src="app.js?v=20260421f"></script>
+</body>
+</html>
